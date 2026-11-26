@@ -1,0 +1,73 @@
+{
+  "name": "@dappermountain/payload-plugin-copecart",
+  "version": "1.0.0-beta.1",
+  "description": "Payload CMS plugin for CopeCart Instant Payment Notifications (IPN): HMAC-verified webhooks, Payments Admin collection, host webhooks handlers. No CopeCart REST API.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DapperMountain/payload-plugin-copecart.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DapperMountain/payload-plugin-copecart/issues"
+  },
+  "homepage": "https://github.com/DapperMountain/payload-plugin-copecart#readme",
+  "author": "Dapper Mountain",
+  "keywords": [
+    "payload",
+    "payload-plugin",
+    "payloadcms",
+    "copecart",
+    "ipn",
+    "webhooks",
+    "payments"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js",
+      "default": "./dist/types.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "bun run build",
+    "lint": "tsc --noEmit",
+    "test": "bun test src",
+    "prepublishOnly": "bun run build",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "format": "prettier --write \"src/**/*.{ts,tsx,md}\" \"*.md\"",
+    "agents:sync": "bunx @dappermountain/agent-payload sync",
+    "skills:install": "bunx skills add payloadcms/skills --skill payload -y --copy -a cursor",
+    "skills:update": "bunx skills update payload -y -p",
+    "skills:check": "bunx skills check -p"
+  },
+  "peerDependencies": {
+    "payload": "^4.0.0-beta.1 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@dappermountain/agent-payload": "^0.1.5",
+    "@dappermountain/agent-practices": "^0.1.2",
+    "@types/bun": "^1.2.0",
+    "payload": "4.0.0-beta.12",
+    "prettier": "^3.5.0",
+    "typescript": "^5.8.0",
+    "zod": "^4.6.0"
+  }
+}
