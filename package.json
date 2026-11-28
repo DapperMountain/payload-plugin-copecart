@@ -1,6 +1,6 @@
 {
   "name": "@dappermountain/payload-plugin-copecart",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "description": "Payload CMS plugin for CopeCart Instant Payment Notifications (IPN): HMAC-verified webhooks, Payments Admin collection, host webhooks handlers. No CopeCart REST API.",
   "license": "MIT",
   "type": "module",
